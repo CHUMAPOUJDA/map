@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CHU Mohammed VI — Guide Patient</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+<style>
+:root{
+  --bleu-primaire:#0a4fa8;--bleu-secondaire:#1a6fd4;--bleu-clair:#e8f0fb;
+  --bleu-fonce:#063080;--blanc:#fff;--gris-clair:#f4f6f9;--gris-moyen:#8a9ab5;
+  --gris-fonce:#2c3e5d;--rouge:#e63946;--vert:#2a9d8f;--orange:#f57c00;
+  --ombre-l:0 2px 16px rgba(10,79,168,.10);--ombre-m:0 4px 30px rgba(10,79,168,.18);
+  --ombre-f:0 8px 40px rgba(10,79,168,.25);--r:16px;--rg:24px;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+  --fp:'Readex Pro',sans-serif;--fa:'Cairo',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fp);background:var(--gris-clair);color:var(--gris-fonce);min-height:100vh;-webkit-font-smoothing:antialiased}
+#app{min-height:100vh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;background:white;box-shadow:0 0 40px rgba(0,0,0,0.12)}
+
+/* NAVBAR */
+.navbar{background:linear-gradient(135deg,var(--bleu-fonce) 0%,var(--bleu-primaire) 100%);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(6,48,128,.4)}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand-logo{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(255,255,255,.25)}
+.brand-title{font-family:var(--fa);font-size:14px;font-weight:700;color:#fff;line-height:1.2}
+.brand-sub{font-size:10px;color:rgba(255,255,255,.7);letter-spacing:.5px}
+.btn-back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#fff;padding:8px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:var(--tr);font-family:var(--fp)}
+.btn-back:hover{background:rgba(255,255,255,.22)}
+
+/* FOOTER */
+.footer{background:linear-gradient(135deg,var(--bleu-fonce),var(--bleu-primaire));color:rgba(255,255,255,.8);text-align:center;padding:20px;font-size:12px}
+.footer-credits{font-weight:600;color:#fff;font-size:13px}
+.footer-div{width:40px;height:2px;background:rgba(255,255,255,.3);margin:8px auto;border-radius:2px}
+
+/* HOME */
+.hero{background:linear-gradient(160deg,var(--bleu-fonce) 0%,var(--bleu-primaire) 55%,var(--bleu-secondaire) 100%);min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:rgba(255,255,255,.04);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-60px;width:250px;height:250px;background:rgba(255,255,255,.03);border-radius:50%}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:6px 16px;color:rgba(255,255,255,.9);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;display:inline-flex;align-items:center;gap:8px;animation:fadeUp .6s ease both}
+.pulse{width:8px;height:8px;background:#4caf50;border-radius:50%;animation:blink 2s infinite}
+.logo-box{width:110px;height:110px;background:rgba(255,255,255,.1);border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:24px;border:2px solid rgba(255,255,255,.15);animation:scaleIn .7s ease both;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.hero-title{font-family:var(--fa);font-size:26px;font-weight:900;color:#fff;text-align:center;line-height:1.3;margin-bottom:8px;animation:fadeUp .6s ease .1s both}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.7);text-align:center;margin-bottom:40px;animation:fadeUp .6s ease .2s both}
+.home-card{background:#fff;border-radius:var(--rg);padding:32px 24px;width:100%;max-width:420px;box-shadow:var(--ombre-f);animation:fadeUp .7s ease .3s both}
+.home-card h2{font-family:var(--fa);font-size:18px;font-weight:700;color:var(--gris-fonce);text-align:center;margin-bottom:8px}
+.home-card p{font-size:13px;color:var(--gris-moyen);text-align:center;margin-bottom:28px;line-height:1.6}
+.btn-scan{background:linear-gradient(135deg,var(--bleu-primaire),var(--bleu-secondaire));color:#fff;border:none;border-radius:14px;padding:16px 24px;font-size:16px;font-weight:600;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:var(--tr);box-shadow:0 4px 20px rgba(10,79,168,.35);font-family:var(--fp)}
+.btn-scan:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(10,79,168,.45)}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:#8a9ab5;font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#e8edf4}
+.btn-secondary{background:transparent;border:1.5px solid #e8f0fb;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:600;width:100%;cursor:pointer;color:var(--bleu-primaire);font-family:var(--fp);display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--tr)}
+.btn-secondary:hover{background:var(--bleu-clair)}
+.stats{display:flex;gap:12px;margin-top:20px}
+.stat{flex:1;background:var(--bleu-clair);border-radius:12px;padding:12px 8px;text-align:center}
+.stat-n{font-size:20px;font-weight:700;color:var(--bleu-primaire);display:block}
+.stat-l{font-size:10px;color:var(--gris-moyen)}
+.info-box{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 18px;width:100%;max-width:420px;margin-top:16px;border:1px solid rgba(255,255,255,.12);animation:fadeUp .6s ease .4s both}
+.info-step{display:flex;gap:10px;margin-bottom:6px;align-items:flex-start}
+.step-num{background:rgba(255,255,255,.2);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* SCAN QR */
+.page-header{background:linear-gradient(135deg,var(--bleu-fonce),var(--bleu-primaire));padding:30px 20px 60px;text-align:center}
+.page-header h1{font-family:var(--fa);font-size:22px;font-weight:700;color:#fff;margin-bottom:6px}
+.page-header p{font-size:13px;color:rgba(255,255,255,.75)}
+.page-body{padding:0 16px 30px;margin-top:-36px}
+.header-icon{width:48px;height:48px;background:rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px}
+.scan-box{background:#fff;border-radius:var(--rg);padding:28px;box-shadow:var(--ombre-m);text-align:center;margin-bottom:16px;animation:fadeUp .6s ease both}
+.qr-frame{width:200px;height:200px;border:3px solid var(--bleu-primaire);border-radius:16px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--bleu-clair)}
+.qr-corner{position:absolute;width:24px;height:24px;border-color:var(--bleu-primaire);border-style:solid}
+.qr-corner.tl{top:-3px;left:-3px;border-width:3px 0 0 3px;border-radius:8px 0 0 0}
+.qr-corner.tr{top:-3px;right:-3px;border-width:3px 3px 0 0;border-radius:0 8px 0 0}
+.qr-corner.bl{bottom:-3px;left:-3px;border-width:0 0 3px 3px;border-radius:0 0 0 8px}
+.qr-corner.br{bottom:-3px;right:-3px;border-width:0 3px 3px 0;border-radius:0 0 8px 0}
+.scan-line{position:absolute;width:calc(100% - 20px);height:2px;background:linear-gradient(90deg,transparent,var(--bleu-primaire),transparent);animation:scanLine 2s ease-in-out infinite;left:10px}
+.qr-icon{font-size:60px;color:var(--bleu-primaire);opacity:.3}
+.scan-box h3{font-family:var(--fa);font-size:16px;font-weight:700;color:var(--gris-fonce);margin-bottom:6px}
+.scan-box p{font-size:13px;color:var(--gris-moyen);margin-bottom:20px}
+.btn-manual{background:var(--bleu-clair);color:var(--bleu-primaire);border:none;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:600;width:100%;cursor:pointer;transition:var(--tr);font-family:var(--fp);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-manual:hover{background:#d0e2f8}
+.qr-grid{background:#fff;border-radius:var(--rg);padding:20px;box-shadow:var(--ombre-l);animation:fadeUp .6s ease .1s both}
+.qr-grid h3{font-family:var(--fa);font-size:15px;font-weight:700;color:var(--gris-fonce);margin-bottom:6px}
+.qr-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.05);cursor:pointer;transition:var(--tr)}
+.qr-item:last-child{border-bottom:none}
+.qr-item:hover{opacity:.7}
+.qr-icon-box{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.qr-name{font-size:13px;font-weight:600;color:var(--gris-fonce)}
+.qr-url{font-size:11px;color:var(--gris-moyen)}
+.tip-box{background:#fff8e1;border-radius:14px;padding:14px 16px;margin-top:14px;border:1px solid #ffe082;display:flex;gap:12px;align-items:flex-start}
+
+/* CHOIX SERVICE */
+.choix-header{background:linear-gradient(135deg,var(--bleu-fonce),var(--bleu-primaire));padding:30px 20px 50px;text-align:center}
+.choix-body{padding:0 16px 30px;margin-top:-24px}
+.search-bar{background:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:16px;box-shadow:var(--ombre-l);animation:fadeUp .4s ease both}
+.search-bar input{border:none;outline:none;font-size:14px;width:100%;font-family:var(--fp);color:var(--gris-fonce);background:transparent}
+.urgences-card{background:linear-gradient(135deg,#e63946,#c62828);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:16px;box-shadow:0 4px 20px rgba(230,57,70,.35);cursor:pointer;animation:fadeUp .4s ease .05s both;transition:var(--tr)}
+.urgences-card:hover{transform:translateY(-2px)}
+.building-card{background:#fff;border-radius:var(--rg);margin-bottom:16px;overflow:hidden;box-shadow:var(--ombre-l);animation:fadeUp .5s ease both}
+.building-head{padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,.06)}
+.building-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.bname{font-family:var(--fa);font-size:15px;font-weight:700;color:var(--gris-fonce)}
+.bdesc{font-size:11px;color:var(--gris-moyen)}
+.service-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;cursor:pointer;transition:var(--tr);border-bottom:1px solid rgba(0,0,0,.04)}
+.service-row:last-child{border-bottom:none}
+.service-row:hover{background:var(--bleu-clair)}
+.service-row:active{background:#d0e2f8}
+.s-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.s-name{font-size:14px;font-weight:600;color:var(--gris-fonce)}
+.s-detail{font-size:11px;color:var(--gris-moyen);margin-top:2px}
+.s-badge{background:var(--bleu-clair);color:var(--bleu-primaire);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600}
+
+/* ITINÉRAIRE */
+.itin-header{background:linear-gradient(135deg,var(--bleu-fonce),var(--bleu-primaire));padding:30px 20px 60px}
+.itin-header h1{font-family:var(--fa);font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.itin-header p{font-size:13px;color:rgba(255,255,255,.75)}
+.prog-bar-bg{background:rgba(255,255,255,.15);border-radius:30px;height:5px;margin-top:8px;overflow:hidden}
+.prog-bar{height:100%;background:#fff;border-radius:30px;transition:width .4s ease}
+.itin-body{padding:0 16px 30px;margin-top:-36px}
+.info-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.icard{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;box-shadow:var(--ombre-l);animation:fadeUp .5s ease both}
+.icard-icon{font-size:22px;margin-bottom:6px}
+.icard-val{font-size:13px;font-weight:700;color:var(--bleu-primaire);display:block}
+.icard-label{font-size:10px;color:var(--gris-moyen)}
+.summary-card{background:linear-gradient(135deg,var(--bleu-primaire),var(--bleu-secondaire));border-radius:16px;padding:16px 18px;margin-bottom:14px;color:#fff;animation:fadeUp .5s ease .15s both}
+.section-card{background:#fff;border-radius:var(--rg);padding:20px;margin-bottom:14px;box-shadow:var(--ombre-l);animation:fadeUp .5s ease .1s both}
+.section-title{font-family:var(--fa);font-size:15px;font-weight:700;color:var(--gris-fonce);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title i{color:var(--bleu-primaire)}
+/* Etapes */
+.etape-item{display:flex;gap:14px;margin-bottom:6px;cursor:pointer}
+.etape-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.etape-num{width:32px;height:32px;border-radius:50%;background:var(--bleu-primaire);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;transition:var(--tr)}
+.etape-num.done{background:#2a9d8f}
+.etape-num.inactive{background:#d0daf0;color:#8a9ab5}
+.etape-line{width:2px;flex:1;background:linear-gradient(to bottom,var(--bleu-primaire),var(--bleu-clair));margin:4px 0;min-height:24px;transition:var(--tr)}
+.etape-line.inactive{background:#e0e8f5}
+.etape-content{padding:6px 10px 18px;border-radius:10px;flex:1;transition:var(--tr)}
+.etape-content.active{background:#f0f6ff}
+.etape-title{font-size:14px;font-weight:600;color:var(--gris-fonce)}
+.etape-desc{font-size:12px;color:var(--gris-moyen);margin-top:3px;line-height:1.5}
+.etape-tag{display:inline-flex;align-items:center;gap:4px;background:var(--bleu-clair);color:var(--bleu-primaire);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;margin-top:6px}
+/* Info service */
+.service-detail-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.service-detail-icon{width:32px;height:32px;background:var(--bleu-clair);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.detail-label{font-size:11px;color:var(--gris-moyen);margin-bottom:1px}
+.detail-val{font-size:13px;font-weight:600;color:var(--gris-fonce)}
+/* Navigation btns */
+.nav-btns{display:flex;gap:10px;margin-bottom:14px}
+.btn-prev{flex:1;background:#f0f2f5;border:1.5px solid #e0e8f5;border-radius:12px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--gris-moyen);font-family:var(--fp);display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tr)}
+.btn-prev:not(:disabled):hover{background:#e8f0fb;color:var(--bleu-primaire)}
+.btn-next{flex:1;background:linear-gradient(135deg,var(--bleu-primaire),var(--bleu-secondaire));border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;color:#fff;font-family:var(--fp);display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(10,79,168,.3);transition:var(--tr)}
+.btn-next:hover{transform:translateY(-1px)}
+.btn-arrived{flex:1;background:linear-gradient(135deg,#2a9d8f,#21867a);border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:600;color:#fff;font-family:var(--fp);display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(42,157,143,.3)}
+.btn-other{width:100%;background:transparent;border:1.5px solid #e0e8f5;border-radius:12px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--gris-moyen);font-family:var(--fp);display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--tr)}
+.btn-other:hover{background:var(--bleu-clair);color:var(--bleu-primaire)}
+
+/* CARTE SVG */
+.carte-wrap{background:#fff;border-radius:var(--rg);padding:16px;box-shadow:var(--ombre-l);margin-bottom:14px;animation:fadeUp .5s ease .2s both}
+.carte-inner{width:100%;overflow-x:auto;border-radius:12px;background:#eef2f8}
+.carte-legende{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gris-moyen)}
+.leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+/* NOT FOUND */
+.nf{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;background:linear-gradient(160deg,var(--bleu-fonce),var(--bleu-primaire));text-align:center}
+.nf-code{font-size:80px;font-weight:900;color:rgba(255,255,255,.15);line-height:1;margin-bottom:16px;font-family:var(--fa)}
+.nf h2{font-family:var(--fa);font-size:22px;color:#fff;margin-bottom:10px}
+.nf p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:32px;line-height:1.6}
+.btn-home{background:#fff;color:var(--bleu-primaire);border:none;border-radius:14px;padding:14px 28px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:var(--tr);font-family:var(--fp)}
+.btn-home:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes scanLine{0%{top:10px;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:calc(100% - 12px);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes draw{from{stroke-dashoffset:800}to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// ============ DONNÉES ============
+const services = [
+  {id:1,batiment_id:1,batiment_code:"principal",nom:"Consultation Générale",icone:"🩺",etage:"Rez-de-chaussée",etage_num:0,salle:"Aile A - Salles 101 à 120",description:"Consultations médicales générales",couleur:"#0a4fa8",urgent:false},
+  {id:2,batiment_id:1,batiment_code:"principal",nom:"Urgences",icone:"🚨",etage:"Rez-de-chaussée",etage_num:0,salle:"Entrée Urgences (droite)",description:"Accueil 24h/24 - 7j/7",couleur:"#e63946",urgent:true},
+  {id:3,batiment_id:1,batiment_code:"principal",nom:"Radiologie",icone:"📡",etage:"1er Étage",etage_num:1,salle:"Aile B - Salle 205",description:"Radiographie, Scanner, IRM, Échographie",couleur:"#1565c0",urgent:false},
+  {id:4,batiment_id:1,batiment_code:"principal",nom:"Laboratoire d'Analyses",icone:"🧪",etage:"Rez-de-chaussée",etage_num:0,salle:"Aile C - Salle 108",description:"Analyses biologiques",couleur:"#1976d2",urgent:false},
+  {id:5,batiment_id:1,batiment_code:"principal",nom:"Pharmacie",icone:"💊",etage:"Rez-de-chaussée",etage_num:0,salle:"Entrée principale - Gauche",description:"Délivrance des médicaments",couleur:"#2e7d32",urgent:false},
+  {id:6,batiment_id:2,batiment_code:"mere-enfant",nom:"Maternité",icone:"🤰",etage:"1er Étage",etage_num:1,salle:"Aile Maternité - Salles 110 à 130",description:"Accouchement, Suivi grossesse",couleur:"#e91e8c",urgent:false},
+  {id:7,batiment_id:2,batiment_code:"mere-enfant",nom:"Pédiatrie",icone:"🧒",etage:"Rez-de-chaussée",etage_num:0,salle:"Aile Enfants - Salles 101 à 115",description:"Soins aux enfants de 0 à 15 ans",couleur:"#d81b60",urgent:false},
+  {id:8,batiment_id:2,batiment_code:"mere-enfant",nom:"Néonatologie",icone:"🍼",etage:"2ème Étage",etage_num:2,salle:"Unité Néonatale",description:"Soins intensifs nouveau-nés",couleur:"#ad1457",urgent:false},
+  {id:9,batiment_id:3,batiment_code:"oncologie",nom:"Chimiothérapie",icone:"💉",etage:"Rez-de-chaussée",etage_num:0,salle:"Hôpital de Jour",description:"Traitement ambulatoire",couleur:"#7b2d8b",urgent:false},
+  {id:10,batiment_id:3,batiment_code:"oncologie",nom:"Radiothérapie",icone:"☢️",etage:"Sous-sol",etage_num:-1,salle:"Bunker Radiothérapie",description:"Irradiation thérapeutique",couleur:"#6a1b9a",urgent:false},
+  {id:11,batiment_id:4,batiment_code:"specialites",nom:"Cardiologie",icone:"❤️",etage:"1er Étage",etage_num:1,salle:"Aile Cardiologie",description:"Cœur et vaisseaux sanguins",couleur:"#00897b",urgent:false},
+  {id:12,batiment_id:4,batiment_code:"specialites",nom:"Chirurgie",icone:"🔪",etage:"2ème Étage",etage_num:2,salle:"Blocs Opératoires",description:"Chirurgie générale",couleur:"#00695c",urgent:false},
+  {id:13,batiment_id:4,batiment_code:"specialites",nom:"Neurologie",icone:"🧬",etage:"1er Étage",etage_num:1,salle:"Aile Neurologie",description:"Maladies du système nerveux",couleur:"#004d40",urgent:false},
+  {id:14,batiment_id:5,batiment_code:"sante-mentale",nom:"Psychiatrie Adultes",icone:"🧠",etage:"Rez-de-chaussée",etage_num:0,salle:"Aile A - Consultations",description:"Consultations psychiatriques",couleur:"#f57c00",urgent:false},
+  {id:15,batiment_id:5,batiment_code:"sante-mentale",nom:"Psychologie Clinique",icone:"🌿",etage:"1er Étage",etage_num:1,salle:"Unité de Psychologie",description:"Suivi psychologique",couleur:"#e65100",urgent:false}
+];
+
+const buildings = [
+  {id:1,code:"principal",nom:"Bâtiment Principal",desc:"Consultations · Urgences · Pharmacie · Labo · Radio",icone:"🏥",couleur:"#0a4fa8",bg:"#e8f0fb"},
+  {id:2,code:"mere-enfant",nom:"Hôpital Mère-Enfant",desc:"Maternité · Pédiatrie · Néonatologie",icone:"👶",couleur:"#e91e8c",bg:"#fce4f2"},
+  {id:3,code:"oncologie",nom:"Centre d'Oncologie Hassan II",desc:"Chimiothérapie · Radiothérapie",icone:"🎗️",couleur:"#7b2d8b",bg:"#f3e5f5"},
+  {id:4,code:"specialites",nom:"Hôpital des Spécialités",desc:"Chirurgie · Cardiologie · Neurologie",icone:"🔬",couleur:"#00897b",bg:"#e0f2f1"},
+  {id:5,code:"sante-mentale",nom:"Santé Mentale et Psychiatrie",desc:"Psychiatrie · Psychologie",icone:"🧠",couleur:"#f57c00",bg:"#fff3e0"}
+];
+
+const routes = {
+  1:{temps:2,dist:"120m",etapes:[{t:"Entrée Principale",d:"Vous êtes à l'entrée principale du CHU Mohammed VI.",i:"🚪",dir:"Avancez tout droit"},{t:"Hall d'Accueil",d:"Traversez le hall sur 30 mètres.",i:"🏛️",dir:"Tout droit"},{t:"Couloir A - Aile A",d:"Tournez à gauche. Suivez les panneaux verts.",i:"↰",dir:"Tournez à gauche"},{t:"Consultation Générale",d:"Salles 101 à 120. Prenez un numéro à l'accueil.",i:"🩺",dir:"Destination ✅",dest:true}]},
+  2:{temps:1,dist:"50m",etapes:[{t:"Entrée Principale",d:"Tournez immédiatement à droite.",i:"🚪",dir:"Droite"},{t:"Allée Urgences",d:"Suivez le couloir rouge sur 50 mètres.",i:"🚨",dir:"Tout droit - Rouge"},{t:"Urgences",d:"Présentez-vous à l'infirmière d'accueil.",i:"🏥",dir:"Destination ✅",dest:true}]},
+  3:{temps:4,dist:"200m",etapes:[{t:"Entrée Principale",d:"Entrez par l'entrée principale.",i:"🚪",dir:"Tout droit"},{t:"Hall d'Accueil",d:"Traversez le hall.",i:"🏛️",dir:"Tout droit"},{t:"Ascenseur / Escalier",d:"Prenez l'ascenseur central ou l'escalier au 1er étage.",i:"🛗",dir:"1er Étage"},{t:"Couloir B",d:"Tournez à droite, suivez le couloir bleu 40m.",i:"↱",dir:"Droite"},{t:"Radiologie",d:"Salle 205 à droite. Enregistrez-vous à l'accueil.",i:"📡",dir:"Destination ✅",dest:true}]},
+  4:{temps:2,dist:"100m",etapes:[{t:"Entrée Principale",d:"Entrez par l'entrée principale.",i:"🚪",dir:"Tout droit"},{t:"Couloir C",d:"Tournez à droite vers l'Aile C.",i:"↱",dir:"Droite"},{t:"Laboratoire",d:"Salle 108 à gauche. Déposez votre ordonnance.",i:"🧪",dir:"Destination ✅",dest:true}]},
+  5:{temps:1,dist:"30m",etapes:[{t:"Entrée Principale",d:"Entrez et tournez à gauche immédiatement.",i:"🚪",dir:"Gauche"},{t:"Pharmacie",d:"La pharmacie est juste à gauche de l'entrée.",i:"💊",dir:"Destination ✅",dest:true}]},
+  6:{temps:5,dist:"280m",etapes:[{t:"Entrée Principale",d:"Sortez du bâtiment principal.",i:"🚪",dir:"Sortez à gauche"},{t:"Allée Centrale",d:"Suivez l'allée (panneaux roses) vers Mère-Enfant.",i:"🛤️",dir:"Suivre panneaux roses"},{t:"Hôpital Mère-Enfant",d:"Entrez et montez au 1er étage.",i:"🏥",dir:"1er Étage"},{t:"Maternité",d:"Salles 110 à 130, à droite de l'ascenseur.",i:"🤰",dir:"Destination ✅",dest:true}]},
+  7:{temps:4,dist:"250m",etapes:[{t:"Entrée Principale",d:"Sortez.",i:"🚪",dir:"Gauche"},{t:"Allée Centrale",d:"Suivez les panneaux roses.",i:"🛤️",dir:"Panneaux roses"},{t:"Mère-Enfant",d:"Entrez au rez-de-chaussée.",i:"🏥",dir:"RDC"},{t:"Pédiatrie",d:"Aile Enfants, salles 101 à 115.",i:"🧒",dir:"Destination ✅",dest:true}]},
+  8:{temps:6,dist:"300m",etapes:[{t:"Entrée Principale",d:"Sortez.",i:"🚪",dir:"Gauche"},{t:"Allée Centrale",d:"Panneaux roses vers Mère-Enfant.",i:"🛤️",dir:"Panneaux roses"},{t:"Mère-Enfant",d:"Entrez et montez au 2ème étage.",i:"🏥",dir:"2ème Étage"},{t:"Néonatologie",d:"Unité Néonatale à votre arrivée.",i:"🍼",dir:"Destination ✅",dest:true}]},
+  9:{temps:6,dist:"320m",etapes:[{t:"Entrée Principale",d:"Sortez à droite.",i:"🚪",dir:"Droite"},{t:"Allée Est",d:"Panneaux violets vers Centre Oncologie.",i:"🛤️",dir:"Panneaux violets"},{t:"Oncologie Hassan II",d:"Accueil au rez-de-chaussée.",i:"🎗️",dir:"RDC"},{t:"Chimiothérapie",d:"Hôpital de Jour, à gauche de l'accueil.",i:"💉",dir:"Destination ✅",dest:true}]},
+  10:{temps:7,dist:"340m",etapes:[{t:"Entrée Principale",d:"Sortez à droite.",i:"🚪",dir:"Droite"},{t:"Allée Est",d:"Panneaux violets.",i:"🛤️",dir:"Panneaux violets"},{t:"Oncologie",d:"Entrez et descendez au sous-sol.",i:"🎗️",dir:"Sous-sol"},{t:"Radiothérapie",d:"Bunker Radiothérapie au sous-sol.",i:"☢️",dir:"Destination ✅",dest:true}]},
+  11:{temps:6,dist:"300m",etapes:[{t:"Entrée Principale",d:"Sortez vers le sud.",i:"🚪",dir:"Tout droit"},{t:"Jardin Central",d:"Traversez le jardin. Panneaux verts.",i:"🌿",dir:"Panneaux verts"},{t:"Hôpital Spécialités",d:"Montez au 1er étage.",i:"🏥",dir:"1er Étage"},{t:"Cardiologie",d:"Aile Cardiologie à gauche, salles 110 à 125.",i:"❤️",dir:"Destination ✅",dest:true}]},
+  12:{temps:7,dist:"310m",etapes:[{t:"Entrée Principale",d:"Sortez vers le sud.",i:"🚪",dir:"Tout droit"},{t:"Jardin Central",d:"Panneaux verts.",i:"🌿",dir:"Panneaux verts"},{t:"Hôpital Spécialités",d:"Montez au 2ème étage.",i:"🏥",dir:"2ème Étage"},{t:"Chirurgie",d:"Blocs Opératoires. Accueil chirurgie.",i:"🔪",dir:"Destination ✅",dest:true}]},
+  13:{temps:6,dist:"295m",etapes:[{t:"Entrée Principale",d:"Sortez.",i:"🚪",dir:"Tout droit"},{t:"Jardin",d:"Panneaux verts.",i:"🌿",dir:"Panneaux verts"},{t:"Spécialités",d:"1er étage.",i:"🏥",dir:"1er Étage"},{t:"Neurologie",d:"Aile Neurologie, salles 130 à 145.",i:"🧬",dir:"Destination ✅",dest:true}]},
+  14:{temps:8,dist:"400m",etapes:[{t:"Entrée Principale",d:"Tournez à gauche.",i:"🚪",dir:"Gauche"},{t:"Allée Ouest",d:"200m, panneaux oranges.",i:"🛤️",dir:"Panneaux oranges"},{t:"Santé Mentale",d:"Accueil face à vous.",i:"🧠",dir:"Tout droit"},{t:"Psychiatrie",d:"RDC, Aile A - Consultations.",i:"🌿",dir:"Destination ✅",dest:true}]},
+  15:{temps:9,dist:"420m",etapes:[{t:"Entrée Principale",d:"Gauche.",i:"🚪",dir:"Gauche"},{t:"Allée Ouest",d:"Panneaux oranges.",i:"🛤️",dir:"Panneaux oranges"},{t:"Santé Mentale",d:"Montez au 1er étage.",i:"🧠",dir:"1er Étage"},{t:"Psychologie",d:"Unité de Psychologie.",i:"🌿",dir:"Destination ✅",dest:true}]}
+};
+
+const qrCodes = [
+  {code:"QR-PRINCIPAL-2024",url:"principal",bat:"Bâtiment Principal",i:"🏥",c:"#0a4fa8"},
+  {code:"QR-MERE-ENFANT-2024",url:"mere-enfant",bat:"Hôpital Mère-Enfant",i:"👶",c:"#e91e8c"},
+  {code:"QR-ONCOLOGIE-2024",url:"oncologie",bat:"Centre Oncologie Hassan II",i:"🎗️",c:"#7b2d8b"},
+  {code:"QR-SPECIALITES-2024",url:"specialites",bat:"Hôpital des Spécialités",i:"🔬",c:"#00897b"},
+  {code:"QR-SANTE-MENTALE-2024",url:"sante-mentale",bat:"Santé Mentale",i:"🧠",c:"#f57c00"}
+];
+
+// ============ ROUTER SIMPLE ============
+let currentPage = 'home';
+let currentServiceId = null;
+let currentEtape = 0;
+let currentBatiment = null;
+
+function navigate(page, params={}) {
+  currentPage = page;
+  currentServiceId = params.serviceId || null;
+  currentEtape = 0;
+  currentBatiment = params.batiment || null;
+  render();
+  window.scrollTo(0,0);
+}
+
+// ============ COMPOSANTS ============
+function renderNavbar(showBack=true) {
+  return `
+  <nav class="navbar">
+    <div class="brand" onclick="navigate('home')">
+      <div class="brand-logo">🏥</div>
+      <div>
+        <div class="brand-title">CHU Mohammed VI</div>
+        <div class="brand-sub">Guide Patient • Oujda</div>
+      </div>
+    </div>
+    ${showBack && currentPage!=='home' ? `<button class="btn-back" onclick="history.go(-1)||navigate('home')"><i class="bi bi-arrow-left"></i> Retour</button>` : ''}
+  </nav>`;
+}
+
+function renderFooter() {
+  return `
+  <footer class="footer">
+    <div style="font-size:24px;margin-bottom:6px">🏥</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.6);margin-bottom:4px">CHU Mohammed VI d'Oujda — Système de Guidage Patient</div>
+    <div class="footer-div"></div>
+    <div class="footer-credits">Réalisé par DAWSON SUHAYB &amp; TAJ YASSINE TAHA</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px">2ème Année Développement Digital — Option Web Full Stack • OFPPT</div>
+  </footer>`;
+}
+
+function renderHome() {
+  return `
+  ${renderNavbar(false)}
+  <div class="hero">
+    <div class="badge"><span class="pulse"></span>Système actif — Oujda</div>
+    <div class="logo-box">🏥</div>
+    <h1 class="hero-title">CHU Mohammed VI<br><span style="font-size:18px;font-weight:600;opacity:.85">d'Oujda</span></h1>
+    <p class="hero-sub">Guide Patient Intelligent • نظام توجيه المرضى</p>
+    <div class="home-card">
+      <h2>Bienvenue ! 👋</h2>
+      <p>Scannez le QR code affiché dans le CHU pour être guidé vers votre service en quelques secondes.</p>
+      <button class="btn-scan" onclick="navigate('scan')"><i class="bi bi-qr-code-scan" style="font-size:20px"></i> Scanner un QR Code</button>
+      <div class="divider">ou</div>
+      <button class="btn-secondary" onclick="navigate('services')"><i class="bi bi-grid-3x3-gap"></i> Choisir un service manuellement</button>
+      <div class="stats">
+        <div class="stat"><span class="stat-n">9</span><span class="stat-l">Services</span></div>
+        <div class="stat"><span class="stat-n">5</span><span class="stat-l">Bâtiments</span></div>
+        <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Urgences</span></div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div style="color:rgba(255,255,255,.9);font-size:13px;font-weight:600;margin-bottom:8px">ℹ️ Comment utiliser ce guide ?</div>
+      ${['Scannez le QR code à l\'entrée du CHU','Choisissez votre service ou bâtiment','Suivez l\'itinéraire étape par étape'].map((t,i)=>`
+      <div class="info-step">
+        <div class="step-num">${i+1}</div>
+        <span style="color:rgba(255,255,255,.75);font-size:12px">${t}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+  ${renderFooter()}`;
+}
+
+function renderScan() {
+  return `
+  ${renderNavbar()}
+  <div style="flex:1;background:var(--gris-clair)">
+    <div class="page-header">
+      <div class="header-icon">📱</div>
+      <h1>Scanner un QR Code</h1>
+      <p>Pointez votre caméra vers un QR code du CHU</p>
+    </div>
+    <div class="page-body">
+      <div class="scan-box">
+        <div class="qr-frame">
+          <div class="qr-corner tl"></div><div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div><div class="qr-corner br"></div>
+          <div class="scan-line"></div>
+          <i class="bi bi-qr-code qr-icon"></i>
+        </div>
+        <h3>Caméra prête à scanner</h3>
+        <p>Placez le QR code dans le cadre.<br>La page s'ouvrira automatiquement.</p>
+        <button class="btn-manual" onclick="navigate('services')"><i class="bi bi-grid-3x3-gap"></i> Choisir un service manuellement</button>
+      </div>
+      <div class="qr-grid">
+        <h3><i class="bi bi-qr-code" style="color:var(--bleu-primaire);margin-right:8px"></i>QR Codes disponibles dans le CHU</h3>
+        <p style="font-size:12px;color:var(--gris-moyen);margin-bottom:14px">Appuyez sur un bâtiment pour simuler le scan.</p>
+        ${qrCodes.map(qr=>`
+        <div class="qr-item" onclick="navigate('services',{batiment:'${qr.url}'})">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="qr-icon-box" style="background:${qr.c}18">${qr.i}</div>
+            <div>
+              <div class="qr-name">${qr.bat}</div>
+              <div class="qr-url">/map/${qr.url}</div>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right" style="color:var(--bleu-primaire);font-size:14px"></i>
+        </div>`).join('')}
+      </div>
+      <div class="tip-box">
+        <span style="font-size:20px">💡</span>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:#f57c00;margin-bottom:4px">Conseil</div>
+          <div style="font-size:12px;color:#795548;line-height:1.6">Les QR codes sont affichés à l'entrée de chaque bâtiment. Scannez avec l'application Appareil photo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  ${renderFooter()}`;
+}
+
+function renderServices() {
+  const grouped = buildings.map(b=>({...b, services: services.filter(s=>s.batiment_id===b.id)}));
+  const batCode = currentBatiment;
+  const sorted = batCode ? [...grouped.filter(b=>b.code===batCode),...grouped.filter(b=>b.code!==batCode)] : grouped;
+  return `
+  ${renderNavbar()}
+  <div style="flex:1">
+    <div class="choix-header">
+      <div class="header-icon">🏥</div>
+      <h1>Choisissez votre service</h1>
+      <p>${batCode?'Bâtiment détecté via QR Code — Sélectionnez votre destination':'Sélectionnez le service où vous souhaitez vous rendre'}</p>
+    </div>
+    <div class="choix-body">
+      <div class="search-bar"><i class="bi bi-search" style="color:var(--gris-moyen);font-size:16px"></i><input type="text" placeholder="Rechercher un service..." oninput="filterServices(this.value)"/></div>
+      <div class="urgences-card" onclick="navigate('itineraire',{serviceId:2})">
+        <div style="width:44px;height:44px;background:rgba(255,255,255,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🚨</div>
+        <div style="flex:1">
+          <div style="color:#fff;font-weight:700;font-size:15px;font-family:var(--fa)">Urgences</div>
+          <div style="color:rgba(255,255,255,.8);font-size:12px">Accès direct — 24h/24 · 7j/7</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="background:rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600">1 min</span>
+          <i class="bi bi-chevron-right" style="color:#fff;font-size:16px"></i>
+        </div>
+      </div>
+      <div id="services-list">
+        ${sorted.map((bat,bi)=>`
+        <div class="building-card" style="animation-delay:${(bi+1)*.08}s">
+          <div class="building-head">
+            <div class="building-ico" style="background:${bat.bg}">${bat.icone}</div>
+            <div>
+              <div class="bname">${bat.nom}</div>
+              <div class="bdesc">${bat.desc}</div>
+            </div>
+            ${batCode===bat.code?'<span style="margin-left:auto;background:#e8f0fb;color:var(--bleu-primaire);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700">📍 Ici</span>':''}
+          </div>
+          ${bat.services.map(s=>`
+          <div class="service-row" onclick="navigate('itineraire',{serviceId:${s.id}})">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="s-dot" style="background:${s.couleur}"></div>
+              <div>
+                <div class="s-name">${s.icone} ${s.nom}</div>
+                <div class="s-detail">${s.etage} · ${s.salle}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              ${s.urgent?'<span class="s-badge" style="background:#fde8e8;color:var(--rouge)">Urgent</span>':''}
+              <i class="bi bi-chevron-right" style="color:var(--bleu-primaire);font-size:14px"></i>
+            </div>
+          </div>`).join('')}
+        </div>`).join('')}
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:16px 20px;box-shadow:var(--ombre-l);display:flex;gap:14px;align-items:center;margin-top:4px">
+        <div style="width:44px;height:44px;background:var(--bleu-clair);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📞</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--gris-fonce)">Besoin d'aide ?</div>
+          <div style="font-size:12px;color:var(--gris-moyen)">Accueil : <strong style="color:var(--bleu-primaire)">+212 536 50 00 00</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  ${renderFooter()}`;
+}
+
+function renderCarte(batCode) {
+  const couleurChemin = {principal:'#0a4fa8','mere-enfant':'#e91e8c',oncologie:'#7b2d8b',specialites:'#00897b','sante-mentale':'#f57c00'}[batCode]||'#0a4fa8';
+  const chemin = {
+    principal:"M 160 295 L 160 220 L 160 160",
+    'mere-enfant':"M 160 295 L 160 260 L 100 260 L 100 220",
+    oncologie:"M 160 295 L 160 260 L 220 260 L 220 220",
+    specialites:"M 160 295 L 160 280 L 160 235",
+    'sante-mentale':"M 160 295 L 160 260 L 90 260 L 90 315"
+  }[batCode]||"M 160 295 L 160 220";
+
+  const hl = (code)=>batCode===code;
+  return `
+  <div class="carte-wrap">
+    <div class="section-title"><i class="bi bi-map"></i>Plan du CHU</div>
+    <div class="carte-inner">
+      <svg viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <rect width="320" height="400" fill="#eef2f8" rx="12"/>
+        <!-- Jardins -->
+        <rect x="10" y="170" width="50" height="40" rx="8" fill="#c8e6c9" opacity=".7"/>
+        <rect x="260" y="170" width="50" height="40" rx="8" fill="#c8e6c9" opacity=".7"/>
+        <rect x="10" y="280" width="80" height="50" rx="8" fill="#c8e6c9" opacity=".5"/>
+        <rect x="230" y="280" width="80" height="50" rx="8" fill="#c8e6c9" opacity=".5"/>
+        <!-- Couloirs -->
+        <rect x="148" y="150" width="24" height="180" rx="4" fill="#d0daf0"/>
+        <rect x="60" y="248" width="200" height="18" rx="4" fill="#d0daf0"/>
+        <rect x="88" y="200" width="144" height="14" rx="3" fill="#dce4f0" opacity=".7"/>
+        <!-- Principal -->
+        <rect x="90" y="60" width="140" height="100" rx="10" fill="${hl('principal')?'#bbdefb':'#fff'}" stroke="#0a4fa8" stroke-width="${hl('principal')?3:1.5}"/>
+        ${[105,130,155,180,205].map(x=>`<rect x="${x}" y="75" width="10" height="8" rx="1" fill="#90caf9" opacity=".7"/><rect x="${x}" y="100" width="10" height="8" rx="1" fill="#90caf9" opacity=".7"/>`).join('')}
+        <text x="160" y="130" text-anchor="middle" font-size="8" font-weight="bold" fill="#0a4fa8">BÂTIMENT PRINCIPAL</text>
+        <text x="160" y="142" text-anchor="middle" font-size="7" fill="#5c7dbf">Consultations · Urgences</text>
+        <rect x="146" y="158" width="28" height="10" rx="3" fill="#0a4fa8"/>
+        <text x="160" y="165.5" text-anchor="middle" font-size="6" fill="white" font-weight="bold">ENTRÉE</text>
+        <rect x="93" y="63" width="20" height="12" rx="3" fill="#0a4fa8"/>
+        <text x="103" y="71.5" text-anchor="middle" font-size="6" fill="white">R+1</text>
+        <!-- Mère-Enfant -->
+        <rect x="30" y="180" width="80" height="65" rx="10" fill="${hl('mere-enfant')?'#fce4f2':'#fff5fa'}" stroke="#e91e8c" stroke-width="${hl('mere-enfant')?3:1.5}"/>
+        <text x="70" y="218" text-anchor="middle" font-size="7" font-weight="bold" fill="#c2185b">MÈRE-ENFANT</text>
+        <text x="70" y="228" text-anchor="middle" font-size="6" fill="#e91e8c">Maternité · Pédiatrie</text>
+        <!-- Oncologie -->
+        <rect x="210" y="180" width="80" height="65" rx="10" fill="${hl('oncologie')?'#f3e5f5':'#fdf6ff'}" stroke="#7b2d8b" stroke-width="${hl('oncologie')?3:1.5}"/>
+        <text x="250" y="218" text-anchor="middle" font-size="7" font-weight="bold" fill="#6a1b9a">ONCOLOGIE</text>
+        <text x="250" y="228" text-anchor="middle" font-size="6" fill="#7b2d8b">Hassan II</text>
+        <!-- Spécialités -->
+        <rect x="90" y="270" width="140" height="70" rx="10" fill="${hl('specialites')?'#e0f2f1':'#f5fffe'}" stroke="#00897b" stroke-width="${hl('specialites')?3:1.5}"/>
+        <text x="160" y="313" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#00695c">SPÉCIALITÉS</text>
+        <text x="160" y="325" text-anchor="middle" font-size="6.5" fill="#00897b">Cardiologie · Chirurgie</text>
+        <!-- Santé Mentale -->
+        <rect x="20" y="340" width="80" height="50" rx="10" fill="${hl('sante-mentale')?'#fff3e0':'#fffdf5'}" stroke="#f57c00" stroke-width="${hl('sante-mentale')?3:1.5}"/>
+        <text x="60" y="373" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#e65100">SANTÉ MENTALE</text>
+        <text x="60" y="382" text-anchor="middle" font-size="6" fill="#f57c00">Psychiatrie</text>
+        <!-- Parking -->
+        <rect x="250" y="340" width="60" height="50" rx="8" fill="#e8edf5" stroke="#8a9ab5" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="280" y="362" text-anchor="middle" font-size="8" fill="#8a9ab5">🅿️</text>
+        <text x="280" y="376" text-anchor="middle" font-size="6" fill="#8a9ab5">Parking</text>
+        <!-- Accès -->
+        <rect x="140" y="295" width="40" height="30" rx="4" fill="#b0c4de"/>
+        <text x="160" y="313.5" text-anchor="middle" font-size="6" fill="#fff" font-weight="bold">ACCÈS</text>
+        <!-- Chemin animé -->
+        ${batCode?`
+        <path d="${chemin}" fill="none" stroke="${couleurChemin}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="800" stroke-dashoffset="800" opacity=".85" style="animation:draw 2s ease forwards .3s"/>
+        `:''}
+        <!-- Position actuelle -->
+        <circle cx="160" cy="295" r="8" fill="#0a4fa8" opacity=".2"/>
+        <circle cx="160" cy="295" r="5" fill="#0a4fa8"/>
+        <circle cx="160" cy="295" r="2.5" fill="white"/>
+        <!-- Ascenseurs -->
+        <rect x="128" y="80" width="14" height="14" rx="3" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>
+        <text x="135" y="89.5" text-anchor="middle" font-size="5.5" fill="#5d4037" font-weight="bold">Asc</text>
+        <rect x="128" y="282" width="14" height="14" rx="3" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>
+        <text x="135" y="291.5" text-anchor="middle" font-size="5.5" fill="#5d4037" font-weight="bold">Asc</text>
+        <!-- Escaliers -->
+        <rect x="188" y="80" width="14" height="14" rx="3" fill="#b0bec5" stroke="#78909c" stroke-width="1"/>
+        <text x="195" y="89.5" text-anchor="middle" font-size="5.5" fill="#37474f" font-weight="bold">ESC</text>
+        <rect x="188" y="282" width="14" height="14" rx="3" fill="#b0bec5" stroke="#78909c" stroke-width="1"/>
+        <text x="195" y="291.5" text-anchor="middle" font-size="5.5" fill="#37474f" font-weight="bold">ESC</text>
+        <!-- Boussole -->
+        <circle cx="298" cy="34" r="12" fill="rgba(255,255,255,.85)" stroke="#8a9ab5" stroke-width="1"/>
+        <text x="298" y="31" text-anchor="middle" font-size="7" fill="#e63946" font-weight="bold">N</text>
+        <text x="298" y="41" text-anchor="middle" font-size="6" fill="#8a9ab5">S</text>
+        <text x="293" y="36.5" text-anchor="middle" font-size="6" fill="#8a9ab5">O</text>
+        <text x="304" y="36.5" text-anchor="middle" font-size="6" fill="#8a9ab5">E</text>
+        <line x1="298" y1="30" x2="298" y2="24" stroke="#e63946" stroke-width="1.5"/>
+        <!-- Légende -->
+        <rect x="8" y="8" width="80" height="46" rx="6" fill="rgba(255,255,255,.85)"/>
+        <text x="48" y="20" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#2c3e5d">LÉGENDE</text>
+        <rect x="14" y="25" width="7" height="7" rx="1.5" fill="#ffd54f"/>
+        <text x="25" y="31" font-size="6" fill="#555">Ascenseur</text>
+        <rect x="14" y="35" width="7" height="7" rx="1.5" fill="#b0bec5"/>
+        <text x="25" y="41" font-size="6" fill="#555">Escalier</text>
+        <circle cx="17.5" cy="49" r="3.5" fill="#0a4fa8"/>
+        <text x="25" y="51" font-size="6" fill="#555">Votre position</text>
+      </svg>
+      <style>@keyframes draw{from{stroke-dashoffset:800}to{stroke-dashoffset:0}}</style>
+    </div>
+    <div class="carte-legende">
+      <div class="leg-item"><div class="leg-dot" style="background:#0a4fa8"></div>Principal</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#e91e8c"></div>Mère-Enfant</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#00897b"></div>Spécialités</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#7b2d8b"></div>Oncologie</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#f57c00"></div>Santé Mentale</div>
+    </div>
+  </div>`;
+}
+
+function renderItineraire() {
+  const sid = currentServiceId;
+  const service = services.find(s=>s.id===sid);
+  if(!service) return renderNotFound();
+  const route = routes[sid]||{temps:3,dist:"~150m",etapes:[{t:"Entrée Principale",d:"Entrée principale.",i:"🚪",dir:"Avancez"},{t:service.nom,d:`Rejoignez ${service.nom}.`,i:service.icone,dir:"Destination ✅",dest:true}]};
+  const etapes = route.etapes;
+  const prog = ((currentEtape+1)/etapes.length*100).toFixed(0);
+  const etageLabel = service.etage_num===0?'RDC':service.etage_num===-1?'SS':`Ét.${service.etage_num}`;
+  const summaryArrow = etapes.map((e,i)=>`<span style="font-weight:${i===etapes.length-1?700:400}">${e.t}</span>`).join('<span style="opacity:.6"> → </span>');
+
+  return `
+  ${renderNavbar()}
+  <div style="flex:1">
+    <div class="itin-header">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
+        <div style="width:52px;height:52px;background:rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:1px solid rgba(255,255,255,.2)">${service.icone}</div>
+        <div>
+          <h1>${service.nom}</h1>
+          <p>${service.description}</p>
+        </div>
+      </div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:${prog}%"></div></div>
+      <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.7);font-size:11px;margin-top:4px">
+        <span>Départ</span><span>Étape ${currentEtape+1}/${etapes.length}</span><span>Arrivée</span>
+      </div>
+    </div>
+    <div class="itin-body">
+      <div class="info-cards">
+        <div class="icard"><div class="icard-icon">⏱️</div><span class="icard-val">${route.temps} min</span><span class="icard-label">Durée</span></div>
+        <div class="icard" style="animation-delay:.05s"><div class="icard-icon">📍</div><span class="icard-val">${route.dist}</span><span class="icard-label">Distance</span></div>
+        <div class="icard" style="animation-delay:.1s"><div class="icard-icon">🏢</div><span class="icard-val">${etageLabel}</span><span class="icard-label">Étage</span></div>
+      </div>
+      <div class="summary-card">
+        <div style="font-size:12px;opacity:.8;margin-bottom:6px">📍 Depuis l'Entrée Principale</div>
+        <div style="font-size:13px;line-height:1.7">${summaryArrow}</div>
+      </div>
+      ${renderCarte(service.batiment_code)}
+      <div class="section-card">
+        <div class="section-title"><i class="bi bi-signpost-2"></i>Étapes à suivre</div>
+        ${etapes.map((e,i)=>`
+        <div class="etape-item" onclick="setEtape(${i})">
+          <div class="etape-left">
+            <div class="etape-num ${i<currentEtape?'done':i>currentEtape?'inactive':''}">${i<currentEtape?'✓':i+1}</div>
+            ${i<etapes.length-1?`<div class="etape-line ${i>=currentEtape?'inactive':''}"></div>`:''}
+          </div>
+          <div class="etape-content ${i===currentEtape?'active':''}">
+            <div class="etape-title">${e.i} ${e.t}</div>
+            <div class="etape-desc">${e.d}</div>
+            <div class="etape-tag"><i class="bi ${e.dest?'bi-geo-alt-fill':'bi-arrow-right-circle'}"></i>${e.dir}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="section-card" style="animation-delay:.2s">
+        <div class="section-title"><i class="bi bi-info-circle"></i>Informations du service</div>
+        ${[
+          {l:'Service',v:service.nom,ic:'bi-heart-pulse'},
+          {l:'Étage',v:service.etage,ic:'bi-building'},
+          {l:'Localisation',v:service.salle,ic:'bi-geo-alt'},
+          {l:'Description',v:service.description,ic:'bi-info-circle'}
+        ].map(item=>`
+        <div class="service-detail-row">
+          <div class="service-detail-icon"><i class="bi ${item.ic}" style="color:var(--bleu-primaire);font-size:14px"></i></div>
+          <div><div class="detail-label">${item.l}</div><div class="detail-val">${item.v}</div></div>
+        </div>`).join('')}
+      </div>
+      <div class="nav-btns">
+        <button class="btn-prev" ${currentEtape===0?'disabled':''} onclick="prevEtape()"><i class="bi bi-arrow-left"></i>Précédent</button>
+        ${currentEtape<etapes.length-1
+          ?`<button class="btn-next" onclick="nextEtape()">Suivant<i class="bi bi-arrow-right"></i></button>`
+          :`<div class="btn-arrived">✅ Arrivé !</div>`}
+      </div>
+      <button class="btn-other" onclick="navigate('services')"><i class="bi bi-grid-3x3-gap"></i>Choisir un autre service</button>
+    </div>
+  </div>
+  ${renderFooter()}`;
+}
+
+function renderNotFound() {
+  return `
+  <div class="nf">
+    <div class="nf-code">404</div>
+    <div style="font-size:64px;margin-bottom:16px">🏥</div>
+    <h2>Page introuvable</h2>
+    <p>Cette page n'existe pas ou a été déplacée.<br>Vérifiez le QR code ou revenez à l'accueil.</p>
+    <button class="btn-home" onclick="navigate('home')"><i class="bi bi-house-fill"></i>Retour à l'accueil</button>
+    <div style="margin-top:32px;background:rgba(255,255,255,.08);border-radius:12px;padding:14px 20px;border:1px solid rgba(255,255,255,.12);max-width:320px;width:100%">
+      <div style="color:rgba(255,255,255,.6);font-size:13px">Besoin d'aide ? Contactez l'accueil :</div>
+      <div style="color:#fff;font-weight:700;font-size:16px;margin-top:4px">📞 +212 536 50 00 00</div>
+    </div>
+  </div>`;
+}
+
+// ============ ACTIONS ============
+function setEtape(i) {
+  currentEtape = i;
+  const etapes = (routes[currentServiceId]||{etapes:[]}).etapes;
+  // Update just the etapes section
+  const section = document.querySelector('.section-card');
+  if(section) {
+    render();
+  }
+}
+
+function nextEtape() {
+  const etapes = (routes[currentServiceId]||{etapes:[{},{dest:true}]}).etapes;
+  if(currentEtape < etapes.length-1) { currentEtape++; render(); window.scrollTo(0,0); }
+}
+
+function prevEtape() {
+  if(currentEtape>0) { currentEtape--; render(); window.scrollTo(0,0); }
+}
+
+function filterServices(val) {
+  const rows = document.querySelectorAll('.service-row');
+  rows.forEach(row => {
+    const name = row.querySelector('.s-name').textContent.toLowerCase();
+    row.style.display = name.includes(val.toLowerCase()) ? 'flex' : 'none';
+  });
+}
+
+// ============ RENDER ============
+function render() {
+  const app = document.getElementById('app');
+  switch(currentPage) {
+    case 'home': app.innerHTML = renderHome(); break;
+    case 'scan': app.innerHTML = renderScan(); break;
+    case 'services': app.innerHTML = renderServices(); break;
+    case 'itineraire': app.innerHTML = renderItineraire(); break;
+    default: app.innerHTML = renderNotFound();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
